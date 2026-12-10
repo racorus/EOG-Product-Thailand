@@ -36,6 +36,15 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; b
 .type-tab.active[data-type="VBD"] .type-pill { background: rgba(21,101,192,0.2); color: var(--vbd); }
 .type-desc-bar { margin-left: auto; padding-right: 1.25rem; font-size: 0.72rem; color: #7D8590; max-width: 420px; text-align: right; }
 
+.prod-bar { background: var(--card); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.4rem; padding: 0.5rem 1.25rem; flex-shrink: 0; flex-wrap: wrap; }
+.prod-lbl { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-right: 0.35rem; }
+.prod-chip { font-size: 0.78rem; padding: 0.25rem 0.75rem; border-radius: 20px; border: 1px solid var(--border); background: white; color: var(--text); cursor: pointer; user-select: none; display: inline-flex; gap: 0.35rem; align-items: center; }
+.prod-chip:hover { border-color: var(--muted); }
+.prod-chip .n { font-size: 0.68rem; color: var(--muted); }
+.prod-chip.active[data-type="VNF"] { border-color: var(--vnf); color: var(--vnf); background: #FFF5F0; }
+.prod-chip.active[data-type="VBD"] { border-color: var(--vbd); color: var(--vbd); background: #EEF4FF; }
+.prod-tag { font-size: 0.66rem; padding: 0.05rem 0.4rem; border-radius: 8px; background: #EAEEF2; color: var(--muted); margin-left: 0.3rem; font-weight: 400; }
+
 .body { display: flex; flex: 1; overflow: hidden; }
 
 .sidebar { width: var(--sidebar-w); background: var(--card); border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; overflow: hidden; }
@@ -140,11 +149,13 @@ tr:hover td { background: #F6F8FA; }
   </div>
 </div>
 
+<div class="prod-bar" id="prodBar"></div>
+
 <div class="body">
 
   <div class="sidebar">
     <div class="sb-top">
-      <input class="sb-input" id="searchInput" type="text" placeholder="Filter dates (e.g. 2026-04)…" oninput="onSearch()">
+      <input class="sb-input" id="searchInput" type="text" placeholder="Filter dates (data date, e.g. 2026-04)…" oninput="onSearch()">
     </div>
     <div class="sb-scroll" id="dateList">
       <div class="load-row"><div class="spinner"></div>Loading…</div>
@@ -190,26 +201,36 @@ tr:hover td { background: #F6F8FA; }
 
 
 <script>
-const OWNER = 'racorus', REPO = 'EOG-Product-Thailand', BRANCH = 'main';
+const OWNER = 'racorus', REPO = 'EOG-Product-Thailand';
+// ?branch=<name> previews another branch; default is main.
+const BRANCH = new URLSearchParams(location.search).get('branch') || 'main';
 const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
 const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}`;
 
 const TYPE = {
-  VNF: { icon:'🔥', label:'VIIRS Nightfire Thailand National Park',
-         desc:'Detects thermal anomalies & active fire in Thailand National Parks using nighttime SWIR/LWIR',
+  VNF: { icon:'🔥', label:'VIIRS Nightfire',
+         desc:'Thermal anomalies & active fire in Thailand using nighttime SWIR/LWIR',
          color:'#E8480A' },
-  VBD: { icon:'🌊', label:'VIIRS Boat Detections — Thailand Region',
-         desc:'Detects boats and offshore infrastructure in the Thailand Region using VIIRS nighttime DNB imagery',
+  VBD: { icon:'🌊', label:'VIIRS Boat Detections',
+         desc:'Boats and offshore infrastructure around Thailand using VIIRS nighttime DNB imagery',
          color:'#1565C0' }
 };
+// Products inside each type: data/<TYPE>/<product>/<YYYY>/<YYYY-MM-DD>/<file>
+const PRODUCT = {
+  VNF: { 'all-thailand':   { label:'All Thailand',          desc:'Nightfire detections over all of Thailand' },
+         'national-parks': { label:'National Parks',        desc:'Nightfire detections inside Thailand National Parks' } },
+  VBD: { 'regional':       { label:'Thailand Regional',     desc:'Boat detections in the Thailand regional seas (Gulf of Thailand & Andaman Sea)' },
+         'marine-parks':   { label:'Marine National Parks', desc:'Boat detections inside Thailand Marine National Parks' } }
+};
+const prodLabel = (t,p) => (PRODUCT[t][p]||{}).label || p;
 
 // Column name candidates for lat/lon in EOG CSVs
 const LAT_COLS = ['Lat_DNB','lat_dnb','LAT_DNB','Lat','lat','Latitude','latitude'];
 const LON_COLS = ['Lon_DNB','lon_dnb','LON_DNB','Lon','lon','Longitude','longitude','Lng_DNB'];
 
-let curType = 'VNF', curDate = null, curFiles = [], search = '';
-// Map functionality removed
-let csvCache = {}, store = { VNF:{}, VBD:{}, legacy:{} };
+let curType = 'VNF', curProd = 'all', curDate = null, curKey = null, curFiles = [], search = '';
+// store[type][product][date] = [files]
+let csvCache = {}, store = { VNF:{}, VBD:{} };
 let sortCol = null, sortDir = 1;
 
 /* ─── BOOT ─────────────────────────────────────────────────── */
@@ -220,22 +241,13 @@ async function boot() {
     const { tree } = await r.json();
     for (const item of tree) {
       if (item.type !== 'blob') continue;
-      let m = item.path.match(/^(VNF|VBD)\/(\d{4})\/(\d{2})\/(\d{2})\/([^/]+)$/i);
-      if (m) {
-        const [,T,y,mo,d,name] = m;
-        const date = `${y}-${mo}-${d}`;
-        let type = T.toUpperCase();
-        if (/vnf/i.test(name)) type = 'VNF';
-        else if (/vbd/i.test(name)) type = 'VBD';
-        (store[type][date] = store[type][date]||[]).push({path:item.path,name,size:item.size||0});
-        continue;
-      }
-      m = item.path.match(/^(\d{4})\/(\d{2})\/(\d{2})\/([^/]+)$/);
-      if (m) {
-        const [,y,mo,d,name] = m, date = `${y}-${mo}-${d}`;
-        (store.legacy[date] = store.legacy[date]||[]).push({path:item.path,name,size:item.size||0});
-      }
+      const m = item.path.match(/^data\/(VNF|VBD)\/([a-z0-9-]+)\/(\d{4})\/(\d{4}-\d{2}-\d{2})\/([^/]+)$/);
+      if (!m) continue;
+      const [,T,prod,,date,name] = m;
+      const byP = (store[T][prod] = store[T][prod] || {});
+      (byP[date] = byP[date] || []).push({path:item.path,name,size:item.size||0});
     }
+    renderProdBar();
     renderSidebar();
   } catch(e) {
     document.getElementById('dateList').innerHTML =
@@ -244,30 +256,41 @@ async function boot() {
 }
 
 /* ─── SIDEBAR ──────────────────────────────────────────────── */
-function dmap() {
-  const m = {...store[curType]};
-  for (const [date,files] of Object.entries(store.legacy)) {
-    const rel = files.filter(f => curType==='VNF' ? /vnf/i.test(f.name) : /vbd/i.test(f.name));
-    if (rel.length) m[date] = [...(m[date]||[]), ...rel];
+// One entry per (product, data date) of the current type and product filter.
+function entries() {
+  const out = [];
+  for (const [prod, dates] of Object.entries(store[curType])) {
+    if (curProd !== 'all' && prod !== curProd) continue;
+    for (const [date, files] of Object.entries(dates)) out.push({key:`${prod}|${date}`, prod, date, files});
   }
-  return m;
+  return out.sort((a,b) => b.date.localeCompare(a.date) || a.prod.localeCompare(b.prod));
+}
+
+function renderProdBar() {
+  const prods = Object.keys(PRODUCT[curType]);
+  const n = p => Object.keys(store[curType][p]||{}).length;
+  const total = prods.reduce((a,p)=>a+n(p),0);
+  let html = `<span class="prod-lbl">Product</span>
+    <span class="prod-chip ${curProd==='all'?'active':''}" data-type="${curType}" onclick="switchProd('all')">All <span class="n">${total}</span></span>`;
+  for (const p of prods)
+    html += `<span class="prod-chip ${curProd===p?'active':''}" data-type="${curType}" onclick="switchProd('${p}')">${prodLabel(curType,p)} <span class="n">${n(p)}</span></span>`;
+  document.getElementById('prodBar').innerHTML = html;
 }
 
 function renderSidebar() {
-  const dm = dmap();
-  const dates = Object.keys(dm).sort().reverse().filter(d => !search || d.includes(search));
-  if (!dates.length) { document.getElementById('dateList').innerHTML='<div class="load-row" style="color:var(--muted)">No dates found</div>'; return; }
+  const list = entries().filter(e => !search || e.date.includes(search));
+  if (!list.length) { document.getElementById('dateList').innerHTML='<div class="load-row" style="color:var(--muted)">No dates found</div>'; return; }
   const byM = {};
-  dates.forEach(d => (byM[d.slice(0,7)] = byM[d.slice(0,7)]||[]).push(d));
+  list.forEach(e => (byM[e.date.slice(0,7)] = byM[e.date.slice(0,7)]||[]).push(e));
   let html = '';
-  for (const [mo, days] of Object.entries(byM).sort().reverse()) {
+  for (const [mo, items] of Object.entries(byM).sort().reverse()) {
     const [y,m] = mo.split('-');
     html += `<div class="month-label">${new Date(+y,+m-1).toLocaleString('en',{month:'long',year:'numeric'})}</div>`;
-    for (const d of days) {
-      const cnt = dm[d].length, wd = new Date(d+'T12:00:00').toLocaleString('en',{weekday:'short'});
-      html += `<div class="date-row ${d===curDate?'active':''}" data-type="${curType}" onclick="pick('${d}')">
+    for (const e of items) {
+      const d = e.date, cnt = e.files.length, wd = new Date(d+'T12:00:00').toLocaleString('en',{weekday:'short'});
+      html += `<div class="date-row ${e.key===curKey?'active':''}" data-type="${curType}" onclick="pick('${e.key}')">
         <div><div class="date-day">${wd} ${d.slice(8)} <span style="color:var(--muted);font-weight:400">${d.slice(0,7)}</span></div>
-        <div class="date-sub">${cnt} file${cnt!==1?'s':''}</div></div>
+        <div class="date-sub">${prodLabel(curType,e.prod)} · ${cnt} file${cnt!==1?'s':''}</div></div>
         <span class="chip">${cnt}</span></div>`;
     }
   }
@@ -275,13 +298,15 @@ function renderSidebar() {
 }
 
 /* ─── PICK DATE ─────────────────────────────────────────────── */
-async function pick(date) {
-  curDate = date; curFiles = dmap()[date]||[]; sortCol=null; sortDir=1;
+async function pick(key) {
+  const [prod, date] = key.split('|');
+  curKey = key; curDate = date; curFiles = (store[curType][prod]||{})[date]||[]; sortCol=null; sortDir=1;
   document.getElementById('emptyState').style.display='none';
   const cw=document.getElementById('cWrap'); cw.style.display='flex'; cw.style.flex='1'; cw.style.overflow='hidden';
   const info = TYPE[curType];
-  document.getElementById('mTitle').textContent = `${info.icon} ${info.label} — ${date}`;
-  document.getElementById('mSub').textContent   = info.desc;
+  const pinfo = PRODUCT[curType][prod] || {label:prod, desc:info.desc};
+  document.getElementById('mTitle').textContent = `${info.icon} ${info.label} · ${pinfo.label} — ${date}`;
+  document.getElementById('mSub').textContent   = `${pinfo.desc} · data date ${date}`;
   document.getElementById('sv-f').textContent   = curFiles.length;
   document.getElementById('sv-dt').textContent  = date;
   document.getElementById('sv-d').textContent   = '…';
@@ -409,8 +434,16 @@ function switchView(name) {
   }
 }
 
+function switchProd(p) {
+  curProd=p; curKey=null; curDate=null;
+  document.getElementById('emptyState').style.display='flex';
+  document.getElementById('cWrap').style.display='none';
+  renderProdBar(); renderSidebar();
+}
+
 function switchType(type) {
-  curType=type; curDate=null; csvCache={}; sortCol=null; sortDir=1;
+  curType=type; curProd='all'; curKey=null; curDate=null; csvCache={}; sortCol=null; sortDir=1;
+  renderProdBar();
   document.querySelectorAll('.type-tab').forEach(t=>t.classList.toggle('active',t.dataset.type===type));
   document.getElementById('typeDesc').textContent = TYPE[type].desc;
   document.getElementById('emptyState').style.display='flex';
