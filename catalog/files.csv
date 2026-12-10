@@ -61,6 +61,12 @@ data_date,type,product,satellite,kind,path,bytes,rows,detections
 2026-04-26,VBD,marine-parks,npp,csv,data/VBD/marine-parks/2026/2026-04-26/VBD_npp_d20260426_tha-khm_noaa_ops_v23.tha-nprk.csv,40339,36,34
 2026-04-26,VBD,marine-parks,npp,kmz,data/VBD/marine-parks/2026/2026-04-26/VBD_npp_d20260426_tha-khm_noaa_ops_v23.tha-nprk.kmz,78078,,
 2026-04-26,VBD,marine-parks,,image,data/VBD/marine-parks/2026/2026-04-26/tha-nprk_mrk_20260426.png,36753,,
+2026-11-17,VBD,marine-parks,,image,data/VBD/marine-parks/2026/2026-11-17/tha-nprk_cov_20261117.png,104488,,
+2026-11-17,VBD,regional,,image,data/VBD/regional/2026/2026-11-17/tha-all_cov_20261117.png,106607,,
+2026-11-17,VBD,regional,,image,data/VBD/regional/2026/2026-11-17/tha-all_mrk_20261117.png,96153,,
+2026-11-18,VBD,marine-parks,,image,data/VBD/marine-parks/2026/2026-11-18/tha-nprk_cov_20261118.png,101756,,
+2026-11-18,VBD,regional,,image,data/VBD/regional/2026/2026-11-18/tha-all_cov_20261118.png,102885,,
+2026-11-18,VBD,regional,,image,data/VBD/regional/2026/2026-11-18/tha-all_mrk_20261118.png,93959,,
 2026-11-21,VBD,marine-parks,j01,csv,data/VBD/marine-parks/2026/2026-11-21/VBD_j01_d20261121_tha-khm_noaa_ops_v23.tha-nprk.csv.gz,1613,8,6
 2026-11-21,VBD,marine-parks,j01,kmz,data/VBD/marine-parks/2026/2026-11-21/VBD_j01_d20261121_tha-khm_noaa_ops_v23.tha-nprk.kmz,75574,,
 2026-11-21,VBD,marine-parks,,image,data/VBD/marine-parks/2026/2026-11-21/tha-nprk_cov_20261121.png,102028,,
