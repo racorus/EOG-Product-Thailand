@@ -1,0 +1,69 @@
+# Normalize uploaded EOG data and refresh the catalog.
+#
+# n8n uploads EOG files gzipped to data/<TYPE>/<product>/<YYYY>/<YYYY-MM-DD>/
+# (*.csv.gz and *.kmz.gz). This job runs scripts/normalize_data.py:
+#   - *.csv.gz stays as is (CSV is stored gzip-compressed);
+#     a gzip-content *.csv (old flow) is renamed to *.csv.gz
+#   - *.kmz.gz -> valid DEFLATE-compressed *.kmz (the .kmz.gz is deleted);
+#     a stored/uncompressed *.kmz is recompressed in place
+# then rebuilds catalog/files.csv and commits back to main only when something changed.
+#
+# Loop protection: commits pushed with GITHUB_TOKEN do not start new workflow runs;
+# the commit message also carries [skip ci], and nothing is committed without a diff.
+# The concurrency group runs one job at a time; each job works on the newest main,
+# so a burst of uploads is handled by the last queued run.
+name: Normalize data + catalog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: normalize-data-main
+  cancel-in-progress: false
+
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Normalize, rebuild catalog, commit if changed
+        shell: bash
+        run: |
+          set -uo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          status=0
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin main
+            git reset --hard origin/main
+            status=0
+            python3 scripts/normalize_data.py || status=1
+            python3 scripts/build_catalog.py  || status=1
+            git add -A data catalog
+            if git diff --cached --quiet; then
+              echo "Nothing to commit."
+              exit $status
+            fi
+            git diff --cached --stat
+            git commit -q -m "Normalize data and rebuild catalog [skip ci]"
+            if git push origin HEAD:main; then
+              echo "Pushed $(git rev-parse HEAD)"
+              exit $status
+            fi
+            echo "Push rejected (main moved), retrying ($attempt/3)..."
+            sleep $((attempt * 5))
+          done
+          echo "Could not push after 3 attempts." >&2
+          exit 1
