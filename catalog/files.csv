@@ -52,6 +52,12 @@ data_date,type,product,satellite,kind,path,bytes,rows,detections
 2026-04-20,VNF,national-parks,npp,csv,data/VNF/national-parks/2026/2026-04-20/VNF_npp_d20260420_noaa_v30.thai-nprk.csv.gz,227910,1623,1623
 2026-04-20,VNF,national-parks,npp,kmz,data/VNF/national-parks/2026/2026-04-20/VNF_npp_d20260420_noaa_v30.thai-nprk.kmz,4465196,,
 2026-04-20,VNF,national-parks,,image,data/VNF/national-parks/2026/2026-04-20/thai-nprk_cov_20260420.png,103618,,
+2026-04-23,VBD,marine-parks,,image,data/VBD/marine-parks/2026/2026-04-23/tha-nprk_cov_20260423.png,102452,,
+2026-04-23,VBD,marine-parks,,image,data/VBD/marine-parks/2026/2026-04-23/tha-nprk_mrk_20260423.png,37150,,
+2026-04-23,VBD,regional,,image,data/VBD/regional/2026/2026-04-23/tha-all_cov_20260423.png,104251,,
+2026-04-23,VBD,regional,,image,data/VBD/regional/2026/2026-04-23/tha-all_mrk_20260423.png,106212,,
+2026-04-23,VNF,all-thailand,,image,data/VNF/all-thailand/2026/2026-04-23/tha-all_cov_20260423.png,106842,,
+2026-04-23,VNF,all-thailand,,image,data/VNF/all-thailand/2026/2026-04-23/tha-all_mrk_20260423.png,85607,,
 2026-04-24,VBD,regional,npp,csv,data/VBD/regional/2026/2026-04-24/VBD_npp_d20260424_tha-khm_noaa_ops_v23.tha-all.csv,3725610,3332,3331
 2026-04-24,VBD,regional,npp,kmz,data/VBD/regional/2026/2026-04-24/VBD_npp_d20260424_tha-khm_noaa_ops_v23.tha-all.kmz,259240,,
 2026-04-24,VBD,regional,,image,data/VBD/regional/2026/2026-04-24/tha-all_mrk_20260424.png,102948,,
