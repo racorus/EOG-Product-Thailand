@@ -1,4 +1,13 @@
 data_date,type,product,satellite,kind,path,bytes,rows,detections
+2026-01-30,VBD,marine-parks,,image,data/VBD/marine-parks/2026/2026-01-30/tha-nprk_cov_20260130.png,101273,,
+2026-01-30,VBD,marine-parks,,image,data/VBD/marine-parks/2026/2026-01-30/tha-nprk_mrk_20260130.png,36543,,
+2026-01-30,VBD,regional,,image,data/VBD/regional/2026/2026-01-30/tha-all_cov_20260130.png,102024,,
+2026-01-30,VBD,regional,,image,data/VBD/regional/2026/2026-01-30/tha-all_mrk_20260130.png,75379,,
+2026-01-30,VNF,national-parks,,image,data/VNF/national-parks/2026/2026-01-30/thai-nprk_cov_20260130.png,104211,,
+2026-01-31,VBD,marine-parks,,image,data/VBD/marine-parks/2026/2026-01-31/tha-nprk_cov_20260131.png,100824,,
+2026-01-31,VBD,marine-parks,,image,data/VBD/marine-parks/2026/2026-01-31/tha-nprk_mrk_20260131.png,36536,,
+2026-01-31,VBD,regional,,image,data/VBD/regional/2026/2026-01-31/tha-all_cov_20260131.png,104290,,
+2026-01-31,VBD,regional,,image,data/VBD/regional/2026/2026-01-31/tha-all_mrk_20260131.png,71934,,
 2026-02-03,VBD,marine-parks,,image,data/VBD/marine-parks/2026/2026-02-03/tha-nprk_cov_20260203.png,102088,,
 2026-02-03,VBD,marine-parks,,image,data/VBD/marine-parks/2026/2026-02-03/tha-nprk_mrk_20260203.png,36536,,
 2026-02-03,VBD,regional,,image,data/VBD/regional/2026/2026-02-03/tha-all_cov_20260203.png,102063,,
