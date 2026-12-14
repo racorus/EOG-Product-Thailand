@@ -2375,3 +2375,17 @@ data_date,type,product,satellite,kind,path,bytes,rows,detections
 2026-12-12,VNF,all-thailand,,image,data/VNF/all-thailand/2026/2026-12-12/tha-all_cov_20261212.png,103336,,
 2026-12-12,VNF,all-thailand,,image,data/VNF/all-thailand/2026/2026-12-12/tha-all_mrk_20261212.png,85013,,
 2026-12-12,VNF,national-parks,,image,data/VNF/national-parks/2026/2026-12-12/thai-nprk_cov_20261212.png,103703,,
+2026-12-13,VBD,marine-parks,j01,csv,data/VBD/marine-parks/2026/2026-12-13/VBD_j01_d20261213_tha-khm_noaa_ops_v23.tha-nprk.csv.gz,17001,162,161
+2026-12-13,VBD,marine-parks,j01,kmz,data/VBD/marine-parks/2026/2026-12-13/VBD_j01_d20261213_tha-khm_noaa_ops_v23.tha-nprk.kmz,85751,,
+2026-12-13,VBD,marine-parks,,image,data/VBD/marine-parks/2026/2026-12-13/tha-nprk_cov_20261213.png,105176,,
+2026-12-13,VBD,regional,j01,csv,data/VBD/regional/2026/2026-12-13/VBD_j01_d20261213_tha-khm_noaa_ops_v23.tha-all.csv.gz,540798,5974,5974
+2026-12-13,VBD,regional,j01,kmz,data/VBD/regional/2026/2026-12-13/VBD_j01_d20261213_tha-khm_noaa_ops_v23.tha-all.kmz,415554,,
+2026-12-13,VBD,regional,,image,data/VBD/regional/2026/2026-12-13/tha-all_cov_20261213.png,105968,,
+2026-12-13,VBD,regional,,image,data/VBD/regional/2026/2026-12-13/tha-all_mrk_20261213.png,110682,,
+2026-12-13,VNF,all-thailand,j01,csv,data/VNF/all-thailand/2026/2026-12-13/VNF_j01_d20261213_noaa_v30.tha-all.csv.gz,19436,112,110
+2026-12-13,VNF,all-thailand,j01,kmz,data/VNF/all-thailand/2026/2026-12-13/VNF_j01_d20261213_noaa_v30.tha-all.kmz,1393423,,
+2026-12-13,VNF,all-thailand,,image,data/VNF/all-thailand/2026/2026-12-13/tha-all_cov_20261213.png,105278,,
+2026-12-13,VNF,all-thailand,,image,data/VNF/all-thailand/2026/2026-12-13/tha-all_mrk_20261213.png,84132,,
+2026-12-13,VNF,national-parks,j01,csv,data/VNF/national-parks/2026/2026-12-13/VNF_j01_d20261213_noaa_v30.thai-nprk.csv.gz,3047,11,7
+2026-12-13,VNF,national-parks,j01,kmz,data/VNF/national-parks/2026/2026-12-13/VNF_j01_d20261213_noaa_v30.thai-nprk.kmz,1912816,,
+2026-12-13,VNF,national-parks,,image,data/VNF/national-parks/2026/2026-12-13/thai-nprk_cov_20261213.png,105476,,
