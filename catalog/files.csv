@@ -2415,3 +2415,17 @@ data_date,type,product,satellite,kind,path,bytes,rows,detections
 2026-12-15,VNF,national-parks,j01,csv,data/VNF/national-parks/2026/2026-12-15/VNF_j01_d20261215_noaa_v30.thai-nprk.csv.gz,3887,11,6
 2026-12-15,VNF,national-parks,j01,kmz,data/VNF/national-parks/2026/2026-12-15/VNF_j01_d20261215_noaa_v30.thai-nprk.kmz,1912514,,
 2026-12-15,VNF,national-parks,,image,data/VNF/national-parks/2026/2026-12-15/thai-nprk_cov_20261215.png,107111,,
+2026-12-16,VBD,marine-parks,j01,csv,data/VBD/marine-parks/2026/2026-12-16/VBD_j01_d20261216_tha-khm_noaa_ops_v23.tha-nprk.csv.gz,12482,126,126
+2026-12-16,VBD,marine-parks,j01,kmz,data/VBD/marine-parks/2026/2026-12-16/VBD_j01_d20261216_tha-khm_noaa_ops_v23.tha-nprk.kmz,83077,,
+2026-12-16,VBD,marine-parks,,image,data/VBD/marine-parks/2026/2026-12-16/tha-nprk_cov_20261216.png,101862,,
+2026-12-16,VBD,regional,j01,csv,data/VBD/regional/2026/2026-12-16/VBD_j01_d20261216_tha-khm_noaa_ops_v23.tha-all.csv.gz,378717,4235,4234
+2026-12-16,VBD,regional,j01,kmz,data/VBD/regional/2026/2026-12-16/VBD_j01_d20261216_tha-khm_noaa_ops_v23.tha-all.kmz,295518,,
+2026-12-16,VBD,regional,,image,data/VBD/regional/2026/2026-12-16/tha-all_cov_20261216.png,102554,,
+2026-12-16,VBD,regional,,image,data/VBD/regional/2026/2026-12-16/tha-all_mrk_20261216.png,100329,,
+2026-12-16,VNF,all-thailand,j01,csv,data/VNF/all-thailand/2026/2026-12-16/VNF_j01_d20261216_noaa_v30.tha-all.csv.gz,28306,169,169
+2026-12-16,VNF,all-thailand,j01,kmz,data/VNF/all-thailand/2026/2026-12-16/VNF_j01_d20261216_noaa_v30.tha-all.kmz,1547376,,
+2026-12-16,VNF,all-thailand,,image,data/VNF/all-thailand/2026/2026-12-16/tha-all_cov_20261216.png,104031,,
+2026-12-16,VNF,all-thailand,,image,data/VNF/all-thailand/2026/2026-12-16/tha-all_mrk_20261216.png,85177,,
+2026-12-16,VNF,national-parks,j01,csv,data/VNF/national-parks/2026/2026-12-16/VNF_j01_d20261216_noaa_v30.thai-nprk.csv.gz,2241,8,5
+2026-12-16,VNF,national-parks,j01,kmz,data/VNF/national-parks/2026/2026-12-16/VNF_j01_d20261216_noaa_v30.thai-nprk.kmz,1914702,,
+2026-12-16,VNF,national-parks,,image,data/VNF/national-parks/2026/2026-12-16/thai-nprk_cov_20261216.png,104336,,
