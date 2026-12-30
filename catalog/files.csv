@@ -2563,6 +2563,13 @@ data_date,type,product,satellite,kind,path,bytes,rows,detections
 2026-12-27,VNF,national-parks,j01,csv,data/VNF/national-parks/2026/2026-12-27/VNF_j01_d20261227_noaa_v30.thai-nprk.csv.gz,6130,27,25
 2026-12-27,VNF,national-parks,j01,kmz,data/VNF/national-parks/2026/2026-12-27/VNF_j01_d20261227_noaa_v30.thai-nprk.kmz,1957396,,
 2026-12-27,VNF,national-parks,,image,data/VNF/national-parks/2026/2026-12-27/thai-nprk_cov_20261227.png,104663,,
+2026-12-28,VBD,marine-parks,j01,csv,data/VBD/marine-parks/2026/2026-12-28/VBD_j01_d20261228_tha-khm_noaa_ops_v23.tha-nprk.csv.gz,2781,17,17
+2026-12-28,VBD,marine-parks,j01,kmz,data/VBD/marine-parks/2026/2026-12-28/VBD_j01_d20261228_tha-khm_noaa_ops_v23.tha-nprk.kmz,75763,,
+2026-12-28,VBD,marine-parks,,image,data/VBD/marine-parks/2026/2026-12-28/tha-nprk_cov_20261228.png,101526,,
+2026-12-28,VBD,regional,j01,csv,data/VBD/regional/2026/2026-12-28/VBD_j01_d20261228_tha-khm_noaa_ops_v23.tha-all.csv.gz,132408,1293,1291
+2026-12-28,VBD,regional,j01,kmz,data/VBD/regional/2026/2026-12-28/VBD_j01_d20261228_tha-khm_noaa_ops_v23.tha-all.kmz,105178,,
+2026-12-28,VBD,regional,,image,data/VBD/regional/2026/2026-12-28/tha-all_cov_20261228.png,105363,,
+2026-12-28,VBD,regional,,image,data/VBD/regional/2026/2026-12-28/tha-all_mrk_20261228.png,80026,,
 2026-12-28,VNF,all-thailand,j01,csv,data/VNF/all-thailand/2026/2026-12-28/VNF_j01_d20261228_noaa_v30.tha-all.csv.gz,57353,365,365
 2026-12-28,VNF,all-thailand,j01,kmz,data/VNF/all-thailand/2026/2026-12-28/VNF_j01_d20261228_noaa_v30.tha-all.kmz,1948071,,
 2026-12-28,VNF,all-thailand,,image,data/VNF/all-thailand/2026/2026-12-28/tha-all_cov_20261228.png,104172,,
@@ -2570,3 +2577,10 @@ data_date,type,product,satellite,kind,path,bytes,rows,detections
 2026-12-28,VNF,national-parks,j01,csv,data/VNF/national-parks/2026/2026-12-28/VNF_j01_d20261228_noaa_v30.thai-nprk.csv.gz,5986,25,23
 2026-12-28,VNF,national-parks,j01,kmz,data/VNF/national-parks/2026/2026-12-28/VNF_j01_d20261228_noaa_v30.thai-nprk.kmz,1953811,,
 2026-12-28,VNF,national-parks,,image,data/VNF/national-parks/2026/2026-12-28/thai-nprk_cov_20261228.png,104451,,
+2026-12-29,VNF,all-thailand,j01,csv,data/VNF/all-thailand/2026/2026-12-29/VNF_j01_d20261229_noaa_v30.tha-all.csv.gz,752,1,0
+2026-12-29,VNF,all-thailand,j01,kmz,data/VNF/all-thailand/2026/2026-12-29/VNF_j01_d20261229_noaa_v30.tha-all.kmz,1208387,,
+2026-12-29,VNF,all-thailand,,image,data/VNF/all-thailand/2026/2026-12-29/tha-all_cov_20261229.png,104913,,
+2026-12-29,VNF,all-thailand,,image,data/VNF/all-thailand/2026/2026-12-29/tha-all_mrk_20261229.png,87151,,
+2026-12-29,VNF,national-parks,j01,csv,data/VNF/national-parks/2026/2026-12-29/VNF_j01_d20261229_noaa_v30.thai-nprk.csv.gz,754,1,0
+2026-12-29,VNF,national-parks,j01,kmz,data/VNF/national-parks/2026/2026-12-29/VNF_j01_d20261229_noaa_v30.thai-nprk.kmz,1907354,,
+2026-12-29,VNF,national-parks,,image,data/VNF/national-parks/2026/2026-12-29/thai-nprk_cov_20261229.png,105273,,
